@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 export default function Navigation() {
   const { isLoggedIn, isAdmin, logout } = useAuth();
-  const { darkMode, toggleTheme } = useTheme();
+  const { darkMode, toggleTheme, fontScale, setFontScale } = useTheme();
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
 
   return (
@@ -85,6 +85,31 @@ export default function Navigation() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2">
+              <label htmlFor="font-scale-slider" className="sr-only">
+                Font size
+              </label>
+              <input
+                id="font-scale-slider"
+                type="range"
+                min={80}
+                max={150}
+                step={1}
+                value={fontScale}
+                onChange={(event) => setFontScale(Number.parseInt(event.target.value, 10))}
+                aria-label="Adjust font size"
+                aria-valuemin={80}
+                aria-valuemax={150}
+                aria-valuenow={fontScale}
+                className="w-20 md:w-28"
+              />
+              <span
+                aria-live="polite"
+                className={`${darkMode ? 'text-light' : 'text-gray-700'} text-xs md:text-sm min-w-10`}
+              >
+                {fontScale}%
+              </span>
+            </div>
             <button
               onClick={toggleTheme}
               className="p-2 rounded-full focus:outline-none transition-colors"
